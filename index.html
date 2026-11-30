@@ -183,6 +183,15 @@
   }
   .case-row:hover .carrow{background:var(--accent);color:#160900;border-color:var(--accent)}
 
+  /* ---------- trello links ---------- */
+  .trello-link{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-weight:700;font-size:.95rem;font-family:var(--disp)}
+  .trello-link:hover{color:var(--accent)}
+  .case-item{border-bottom:1px solid var(--line)}
+  .case-item .case-row{border-bottom:0}
+  .case-trello{padding:0 6px 28px;margin-top:-18px}
+  .more-row .trello-link{grid-column:1;justify-self:start;margin-top:4px}
+  .work-all{margin-top:36px}
+
   /* ---------- more work rows ---------- */
   .more-list{border-top:1px solid var(--line-soft)}
   .more-row{
@@ -413,6 +422,7 @@
         <p data-i18n="work_sub">كل مشروع بصفحته — بالنصوص الحقيقية المنشورة، مش بوصف عنها.</p>
       </div>
       <div class="case-list" id="caseList"></div>
+      <p class="work-all"><a class="trello-link" href="https://trello.com/b/G7AmSoY6/abdullah-aporiaportfolio" target="_blank" rel="noopener"><span data-i18n="work_all_trello">شاهد كل الأعمال على Trello</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
     </div>
   </section>
 
@@ -541,6 +551,7 @@
 <script>
 "use strict";
 var WA = "https://wa.me/201500410777";
+var TRELLO = "https://trello.com/b/G7AmSoY6/abdullah-aporiaportfolio";
 
 var I18N = {
   ar: {
@@ -553,6 +564,7 @@ var I18N = {
     work_label:"أقوى الشغل", work_title_a:"من أكبر عميل.", work_title_b:"لأصغر مشروع.",
     work_sub:"كل مشروع بصفحته — بالنصوص الحقيقية المنشورة، مش بوصف عنها.",
     open_case:"افتح المشروع",
+    view_trello:"المشروع على تريلو", work_all_trello:"شاهد كل الأعمال على Trello",
     more_label:"وشغل تاني", more_title_a:"نفس الترتيب.", more_title_b:"من الكبير للصغير.",
     svc_label:"بكتب إيه؟", svc_title_a:"ثمانية أنواع.", svc_title_b:"هدف واحد.",
     wiz_label:"ابدأ مشروعك", wiz_title_a:"سؤالان.", wiz_title_b:"ونبدأ.",
@@ -581,6 +593,7 @@ var I18N = {
     work_label:"The Strongest Work", work_title_a:"From the biggest client.", work_title_b:"To the smallest project.",
     work_sub:"Every project has its own page — with the actual published copy, not a description of it.",
     open_case:"Open the project",
+    view_trello:"Project on Trello", work_all_trello:"See all the work on Trello",
     more_label:"More Work", more_title_a:"Same order.", more_title_b:"Biggest to smallest.",
     svc_label:"What I Write", svc_title_a:"Eight types.", svc_title_b:"One goal.",
     wiz_label:"Start a Project", wiz_title_a:"Two questions.", wiz_title_b:"Then we start.",
@@ -881,6 +894,10 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 function arrowSvg(){
   return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 }
+function trelloLink(cls){
+  return '<a class="'+cls+'" href="'+TRELLO+'" target="_blank" rel="noopener">'+I18N[lang].view_trello+
+    ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>';
+}
 function logoHtml(owner, cls){
   /* owner: a case or wall item with .logo/.wordmark or .img/.wordmark */
   var L = owner.logo || owner;
@@ -943,7 +960,7 @@ function renderWall(){
 function renderCaseList(){
   el("caseList").innerHTML = CASES.map(function(c){
     var first = c.samples[0];
-    return '<button type="button" class="case-row" data-case="'+c.id+'">'+
+    return '<div class="case-item"><button type="button" class="case-row" data-case="'+c.id+'">'+
       '<span class="cnum num" aria-hidden="true">'+c.num+'</span>'+
       '<span class="cmain">'+
         '<span class="clogo" style="display:block">'+logoHtml(c,"clogo")+'</span>'+
@@ -952,7 +969,8 @@ function renderCaseList(){
         '<p class="cexcerpt" '+(first.ltr?'dir="ltr" style="text-align:start"':'')+'>'+esc(t(first.q))+'</p>'+
       '</span>'+
       '<span class="carrow">'+arrowSvg()+'</span>'+
-    '</button>';
+    '</button>'+
+    '<div class="case-trello">'+trelloLink("trello-link")+'</div></div>';
   }).join("");
   var rows = el("caseList").querySelectorAll(".case-row");
   for(var i=0;i<rows.length;i++){
@@ -966,7 +984,7 @@ function renderWork(){
     var lg = p.logo ? '<img src="'+p.logo+'" alt="'+esc(p.t[lang])+'" loading="lazy" />' : "";
     return '<div class="more-row"><h3>'+lg+esc(p.t[lang])+'</h3>'+
       '<span class="tag">'+CATS[p.cat][lang]+'</span>'+
-      '<p>'+esc(p.d[lang])+'</p></div>';
+      '<p>'+esc(p.d[lang])+'</p>'+trelloLink("trello-link")+'</div>';
   }).join("");
 }
 
@@ -1043,6 +1061,7 @@ function renderCase(){
   }
   var deliv = (DELIV[c.id] || []).map(function(d){ return esc(t(d)); }).join('<span class="sep">·</span>');
   var live = c.url ? '<a class="btn btn-acc" href="'+c.url+'" target="_blank" rel="noopener">'+I18N[lang].case_live+" "+arrowSvg()+'</a>' : "";
+  var trelloBtn = '<a class="btn btn-ghost" href="'+TRELLO+'" target="_blank" rel="noopener">'+I18N[lang].view_trello+" "+arrowSvg()+'</a>';
   el("caseView").innerHTML =
   '<main>'+
     '<section class="case-hero"><div class="wrap">'+
@@ -1054,7 +1073,7 @@ function renderCase(){
         '<span class="ctype">'+t(c.type)+'</span>'+
         '<h1>'+t(c.client)+'</h1>'+
         '<p class="cline">'+t(c.line)+'</p>'+
-        '<div class="case-actions">'+live+'</div>'+
+        '<div class="case-actions">'+live+trelloBtn+'</div>'+
       '</div><div class="cnum num" aria-hidden="true">'+c.num+'</div></div>'+
     '</div></section>'+
     orgs+
