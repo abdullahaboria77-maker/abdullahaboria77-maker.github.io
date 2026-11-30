@@ -371,11 +371,27 @@
     margin-inline-start:10px;background:var(--bg);border:1px solid var(--line-soft);border-radius:8px;
     padding:4px 14px;color:var(--muted);font-size:.86rem;direction:ltr;unicode-bidi:isolate;
   }
-  .mock-body{position:relative;padding:34px 30px 40px;min-height:320px}
-  .skl{height:13px;border-radius:6px;background:rgba(242,237,228,.09);margin-bottom:14px}
-  .skl.short{width:42%}.skl.mid{width:64%}.skl.long{width:88%}
-  .skl.acc{background:rgba(255,92,0,.4);width:30%;height:17px}
-  .skl.blk{height:64px;width:100%;background:rgba(242,237,228,.05);border:1px dashed rgba(242,237,228,.14)}
+  .mock-body{position:relative;padding:30px 28px 34px}
+  .mock-hero{padding:4px 2px 22px;border-bottom:1px solid var(--line-soft);margin-bottom:24px}
+  .mock-tag{
+    display:inline-block;color:var(--ember);font-family:var(--disp);font-weight:700;font-size:.85rem;
+    border:1px solid rgba(255,176,58,.35);border-radius:999px;padding:2px 13px;margin-bottom:13px;
+  }
+  .mock-h{font-family:var(--disp);font-weight:900;font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.5;margin:0;max-width:36rem}
+  .mock-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+  .mock-card{
+    position:relative;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:16px;
+    padding:22px 18px 16px;cursor:pointer;text-align:start;color:var(--ink);width:100%;font:inherit;
+    transition:border-color .3s ease,background .3s ease;
+  }
+  .mock-card:hover{border-color:rgba(255,92,0,.5)}
+  .mock-card.active{border-color:var(--accent);background:rgba(255,92,0,.07)}
+  .mock-card h4{margin:0 0 6px;font-family:var(--disp);font-size:1.08rem;font-weight:800;line-height:1.5;padding-inline-end:30px}
+  .mock-card p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.7}
+  .mock-card .hotspot{top:-14px;inset-inline-end:14px;width:34px;height:34px;font-size:.92rem}
+  .mock-deliv{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  .mock-deliv .dl-label{font-family:var(--disp);font-weight:800;color:var(--ink);font-size:.95rem;margin-inline-end:4px}
+  .deliv-chip{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.88rem;color:var(--muted);font-weight:600}
   .hotspot{
     position:absolute;width:40px;height:40px;border-radius:50%;border:0;padding:0;
     background:var(--accent);color:#160900;font-family:var(--disp);font-weight:900;font-size:1rem;
@@ -436,7 +452,8 @@
     .opt-grid{grid-template-columns:1fr}
     .wizard{padding:26px 19px}
     .hpanel{width:86vw;min-height:48vh}
-    .mock-body{padding:26px 18px 32px;min-height:280px}
+    .mock-body{padding:24px 16px 28px}
+    .mock-cards{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -679,7 +696,7 @@ var I18N = {
     contact_a:"لنكتب شيئًا", contact_b:"يستحق القراءة.",
     contact_sub:"براندك عنده حاجة تستاهل تتقال؟",
     cta_whatsapp:"كلمني واتساب",
-    case_back:"كل المشاريع", case_work:"الشغل نفسه", case_result:"النتيجة",
+    case_back:"كل المشاريع", case_work:"الشغل نفسه", case_result:"النتيجة", case_deliv:"المخرجات",
     case_next:"المشروع اللي بعده", case_visit:"زيارة الموقع",
     wiz_you_chose:"اخترت هدف: ", wiz_and:"، وحجم الشغل: ",
     wa_msg:function(goal,scope,rec){return "أهلًا عبدالله، وصلت لك من موقعك. هدفي: "+goal+". حجم الشغل: "+scope+". الترشيح كان: "+rec+". حابب نتكلم عن التفاصيل.";}
@@ -706,7 +723,7 @@ var I18N = {
     contact_a:"Let's write something", contact_b:"worth reading.",
     contact_sub:"Does your brand have something worth saying?",
     cta_whatsapp:"Chat on WhatsApp",
-    case_back:"All projects", case_work:"The work itself", case_result:"The result",
+    case_back:"All projects", case_work:"The work itself", case_result:"The result", case_deliv:"Deliverables",
     case_next:"Next project", case_visit:"Visit Website",
     wiz_you_chose:"You chose the goal: ", wiz_and:", and the workload: ",
     wa_msg:function(goal,scope,rec){return "Hi Abdullah, I found you through your website. My goal: "+goal+". Workload: "+scope+". The recommendation was: "+rec+". I'd like to discuss the details.";}
@@ -750,6 +767,18 @@ var CASES = [
       {x:26, y:66, t:{ar:"بنك التنمية الاجتماعية", en:"Social Development Bank"}, d:{ar:"مشاريع تنموية توصل رسالتها للناس بلغة يفهمها الكل.", en:"Development projects whose message reaches people in language everyone understands."}}
     ],
     result:{big:"3", lbl:{ar:"وزارات بالاسم", en:"ministries, named"}, d:{ar:"الطاقة والصحة والسياحة — إلى جانب بنوك سعودية ومشاريع تنموية.", en:"Energy, Health and Tourism — alongside Saudi banks and development projects."}}
+  },
+  { id:"banks", num:"02",
+    client:{ar:"بنوك سعودية", en:"Saudi Banks"},
+    type:{ar:"كوبي لجهات مصرفية وتنموية", en:"Copy for banking & development entities"},
+    line:{ar:"عبر أروقة الريادة — نصوص مصرفية وتنموية بثقة ووضوح.", en:"Via Arweqah — banking and development copy with confidence and clarity."},
+    domain:"Saudi Banks",
+    hotspots:[
+      {x:12, y:16, t:{ar:"نصوص مصرفية", en:"Banking copy"}, d:{ar:"نصوص لجهات مصرفية تتكلم بثقة ووضوح — من غير تعقيد يبعد القارئ.", en:"Copy for banking entities that speaks with confidence and clarity — without complexity that pushes readers away."}},
+      {x:57, y:40, t:{ar:"جهات تنموية", en:"Development entities"}, d:{ar:"محتوى لجهات تنموية يوصّل أثرها للناس بلغة بسيطة ومباشرة.", en:"Content for development entities that carries their impact to people in simple, direct language."}},
+      {x:26, y:67, t:{ar:"صوت واحد ثابت", en:"One consistent voice"}, d:{ar:"نفس النبرة الرسمية الواثقة عبر كل النصوص — مهما اختلفت الجهة أو الرسالة.", en:"The same confident official tone across every text — whatever the entity or the message."}}
+    ],
+    result:{big:"ثقة", lbl:{ar:"هي لغة البنوك", en:"is the language of banks"}, d:{ar:"نصوص مصرفية وتنموية واضحة من أول سطر — عبر أروقة الريادة.", en:"Banking and development copy, clear from the first line — via Arweqah."}}
   },
   { id:"sic", num:"03",
     client:{ar:"مؤتمر الاستثمار الاجتماعي", en:"Social Investment Conference"},
@@ -811,6 +840,45 @@ var CASES = [
     result:{big:"70%", lbl:{ar:"سداد نقدي — مشروح بوضوح", en:"cash payment — explained clearly"}, d:{ar:"خيارات تمويل كاملة بلغة يفهمها المشتري من أول قراءة.", en:"Complete finance options in language the buyer understands on first read."}}
   }
 ];
+
+/* ---- what each case study actually delivered ---- */
+var DELIV = {
+  arweqah:[
+    {ar:"رسائل وزارات رسمية", en:"Official ministry messaging"},
+    {ar:"نصوص جهات مصرفية", en:"Banking entity copy"},
+    {ar:"محتوى مشاريع تنموية", en:"Development project content"},
+    {ar:"صوت رسمي موحّد", en:"One unified official voice"}
+  ],
+  banks:[
+    {ar:"نصوص مصرفية", en:"Banking copy"},
+    {ar:"محتوى جهات تنموية", en:"Development entity content"},
+    {ar:"رسائل رسمية واضحة", en:"Clear official messaging"}
+  ],
+  sic:[
+    {ar:"رسائل المؤتمر", en:"Conference messaging"},
+    {ar:"محتوى الحملة بالإنجليزية", en:"Full campaign copy in English"},
+    {ar:"نبرة رسمية لجمهور دولي", en:"An official tone for an international audience"}
+  ],
+  retm:[
+    {ar:"نصوص الصفحة الرئيسية", en:"Homepage copy"},
+    {ar:"صفحات الحلول", en:"Solution pages"},
+    {ar:"صفحات الخدمات", en:"Service pages"}
+  ],
+  drivelens:[
+    {ar:"أوصاف منتجات", en:"Product descriptions"},
+    {ar:"صفحات متجر إلكتروني", en:"E-commerce store pages"}
+  ],
+  yessmile:[
+    {ar:"شرح علاجات الأسنان", en:"Dental treatments explained"},
+    {ar:"محتوى طبي مبسّط", en:"Simplified medical content"},
+    {ar:"محتوى يبني ثقة المريض", en:"Content that builds patient trust"}
+  ],
+  gmhtedrik:[
+    {ar:"شرح خيارات السداد", en:"Payment options explained"},
+    {ar:"محتوى تمويل عقاري", en:"Real-estate finance content"},
+    {ar:"تبسيط السداد النقدي", en:"Cash payment, simplified"}
+  ]
+};
 
 /* ---- remaining projects, ordered by client size ---- */
 var CATS = {
@@ -942,16 +1010,7 @@ function renderMarquee(){
 
 /* ---------------- horizontal gallery ---------------- */
 function renderGallery(){
-  var panels = CASES.map(function(c){
-    return {num:c.num, id:c.id, type:c.type, client:c.client, line:c.line};
-  });
-  panels.splice(1, 0, {
-    num:"02", id:"arweqah",
-    type:{ar:"كوبي لجهات مصرفية وتنموية", en:"Copy for banking & development entities"},
-    client:{ar:"بنوك سعودية", en:"Saudi Banks"},
-    line:{ar:"عبر أروقة الريادة — نصوص مصرفية وتنموية بثقة ووضوح.", en:"Via Arweqah — banking and development copy with confidence and clarity."}
-  });
-  el("hTrack").innerHTML = panels.map(function(c){
+  el("hTrack").innerHTML = CASES.map(function(c){
     return '<button type="button" class="hpanel" data-case="'+c.id+'" dir="'+(lang==="ar"?"rtl":"ltr")+'">'+
       '<span class="giant num" aria-hidden="true">'+c.num+'</span>'+
       '<span class="ptype">'+t(c.type)+'</span>'+
@@ -1036,8 +1095,13 @@ function renderCase(){
   if(!c) return;
   var idx = CASES.indexOf(c);
   var next = CASES[(idx+1) % CASES.length];
-  var spots = c.hotspots.map(function(h,i){
-    return '<button type="button" class="hotspot num'+(i===activeHot?" active":"")+'" data-hot="'+i+'" style="inset-inline-start:'+h.x+'%;top:'+h.y+'%" aria-label="'+t(h.t)+'">'+(i+1)+'</button>';
+  var cards = c.hotspots.map(function(h,i){
+    return '<div class="mock-card'+(i===activeHot?" active":"")+'" data-card="'+i+'">'+
+      '<button type="button" class="hotspot num'+(i===activeHot?" active":"")+'" data-hot="'+i+'" aria-label="'+t(h.t)+'">'+(i+1)+'</button>'+
+      '<h4>'+t(h.t)+'</h4><p>'+t(h.d)+'</p></div>';
+  }).join("");
+  var deliv = (DELIV[c.id] || []).map(function(d){
+    return '<span class="deliv-chip">'+t(d)+'</span>';
   }).join("");
   var h = c.hotspots[activeHot];
   var visit = c.url ? '<p style="margin-top:22px"><a class="btn btn-ghost btn-sm magnetic" href="'+c.url+'" target="_blank" rel="noopener">'+I18N[lang].case_visit+" "+arrowSvg()+'</a></p>' : "";
@@ -1058,9 +1122,9 @@ function renderCase(){
       '<div class="mock">'+
         '<div class="mock-bar"><span class="mdot hot"></span><span class="mdot"></span><span class="mdot"></span><span class="mock-url">'+c.domain+'</span></div>'+
         '<div class="mock-body">'+
-          '<div class="skl acc"></div><div class="skl long"></div><div class="skl mid"></div>'+
-          '<div class="skl blk"></div><div class="skl long"></div><div class="skl short"></div>'+
-          spots+
+          '<div class="mock-hero"><span class="mock-tag">'+t(c.type)+'</span><p class="mock-h">'+t(c.line)+'</p></div>'+
+          '<div class="mock-cards">'+cards+'</div>'+
+          (deliv ? '<div class="mock-deliv"><span class="dl-label">'+I18N[lang].case_deliv+'</span>'+deliv+'</div>' : '')+
         '</div>'+
       '</div>'+
       '<div class="hot-note" id="hotNote"><h3><span class="hn num">'+(activeHot+1)+'.</span> '+t(h.t)+'</h3><p>'+t(h.d)+'</p></div>'+
@@ -1080,15 +1144,22 @@ function renderCase(){
   el("caseBack").addEventListener("click",function(){ closeCase(); });
   var nx = el("caseView").querySelector(".case-next");
   nx.addEventListener("click",function(e){ e.preventDefault(); openCase(this.getAttribute("data-next")); });
+  function selectHot(n){
+    activeHot = n;
+    var allH = el("caseView").querySelectorAll(".hotspot");
+    for(var a=0;a<allH.length;a++) allH[a].classList.toggle("active", a===activeHot);
+    var allC = el("caseView").querySelectorAll(".mock-card");
+    for(var b=0;b<allC.length;b++) allC[b].classList.toggle("active", b===activeHot);
+    var hh = c.hotspots[activeHot];
+    el("hotNote").innerHTML = '<h3><span class="hn num">'+(activeHot+1)+'.</span> '+t(hh.t)+'</h3><p>'+t(hh.d)+'</p>';
+  }
   var hs = el("caseView").querySelectorAll(".hotspot");
   for(var i=0;i<hs.length;i++){
-    hs[i].addEventListener("click",function(){
-      activeHot = +this.getAttribute("data-hot");
-      var all = el("caseView").querySelectorAll(".hotspot");
-      for(var j=0;j<all.length;j++) all[j].classList.toggle("active", j===activeHot);
-      var hh = c.hotspots[activeHot];
-      el("hotNote").innerHTML = '<h3><span class="hn num">'+(activeHot+1)+'.</span> '+t(hh.t)+'</h3><p>'+t(hh.d)+'</p>';
-    });
+    hs[i].addEventListener("click",function(e){ e.stopPropagation(); selectHot(+this.getAttribute("data-hot")); });
+  }
+  var cds = el("caseView").querySelectorAll(".mock-card");
+  for(var k=0;k<cds.length;k++){
+    cds[k].addEventListener("click",function(){ selectHot(+this.getAttribute("data-card")); });
   }
   bindMagnetic();
 }
